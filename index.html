@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural Engine | Interactive AI Visualization</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&family=Space+Mono&display=swap');
+
+        :root {
+            --bg: #05070a;
+            --box-bg: #0d1117;
+            --accent: #00f2ff;
+            --secondary: #7000ff;
+            --text-main: #e6edf3;
+            --text-dim: #8b949e;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- HERO ANIMATION SECTION --- */
+        .hero-viz {
+            position: relative;
+            width: 100%;
+            height: 70vh;
+            background: radial-gradient(circle at center, #111827 0%, #05070a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-title {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .hero-title h1 {
+            font-size: 3rem;
+            letter-spacing: -1px;
+            background: linear-gradient(to bottom, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- CONTENT SECTION --- */
+        .content-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .feature-box {
+            background: var(--box-bg);
+            border: 1px solid var(--border);
+            padding: 40px;
+            border-radius: 20px;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0, 242, 255, 0.1);
+        }
+
+        .feature-box h3 {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-box p {
+            color: var(--text-dim);
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        .code-snippet {
+            font-family: 'Space Mono', monospace;
+            background: #000;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #7ee787;
+            border: 1px solid #222;
+        }
+
+        /* --- THEORY SECTION --- */
+        .theory-block {
+            margin-top: 100px;
+            border-top: 1px solid var(--border);
+            padding-top: 60px;
+        }
+
+        .theory-block h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px;
+            color: #444;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero-viz">
+        <canvas id="nnCanvas"></canvas>
+        <div class="hero-title">
+            <h1>NEURAL ARCHITECTURE</h1>
+            <p style="color: var(--text-dim)">Propagating signals through high-dimensional space</p>
+        </div>
+    </section>
+
+    <div class="content-container">
+        <div class="info-grid">
+            <div class="feature-box" onmouseover="flashLayer(0)">
+                <h3><span>01.</span> Input Layer</h3>
+                <p>The gateway of data. Every pixel of an image or word in a sentence is converted into a numerical vector here.</p>
+                <div class="code-snippet">input_shape=(28, 28, 1)</div>
+            </div>
+
+            <div class="feature-box" onmouseover="flashLayer(1)">
+                <h3><span>02.</span> Hidden Weights</h3>
+                <p>This is where learning happens. Weights determine the importance of features, and biases shift the activation threshold.</p>
+                <div class="code-snippet">Dense(128, activation='relu')</div>
+            </div>
+
+            <div class="feature-box" onmouseover="flashLayer(3)">
+                <h3><span>03.</span> Output Result</h3>
+                <p>The final layer collapses complex probabilities into a single prediction. Is it a cat? A dog? A car?</p>
+                <div class="code-snippet">softmax(z) = e^z / Σ e^z</div>
+            </div>
+        </div>
+
+        <div class="theory-block">
+            <h2>The Mathematics of Intelligence</h2>
+            <p style="color: var(--text-dim); max-width: 800px; margin-bottom: 40px; font-size: 1.2rem;">
+                Neural Networks aren't magic—they are massive optimization engines. By combining thousands of linear transformations with non-linear "activation functions," they can approximate any continuous function.
+            </p>
+            
+            <div style="background: var(--box-bg); padding: 30px; border-radius: 12px; border-left: 4px solid var(--secondary);">
+                <h4 style="margin-bottom: 10px;">Backpropagation</h4>
+                <p>When the network makes a mistake, it calculates the <strong>Gradient</strong> of the loss function. It then moves backwards from the output to the input, updating every single weight by a tiny amount (the Learning Rate) to ensure the error is smaller next time.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Neural Engine Lab | Designed for High-Performance Visualization
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('nnCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        let layers = [5, 8, 8, 3]; 
+        let nodes = [];
+        let pulses = [];
+
+        function init() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight * 0.7;
+            nodes = [];
+            
+            const xGap = canvas.width / (layers.length + 1);
+            
+            layers.forEach((count, i) => {
+                const x = xGap * (i + 1);
+                const yGap = canvas.height / (count + 1);
+                let layerNodes = [];
+                for (let j = 0; j < count; j++) {
+                    layerNodes.push({
+                        x: x,
+                        y: yGap * (j + 1),
+                        glow: 0,
+                        layerIdx: i
+                    });
+                }
+                nodes.push(layerNodes);
+            });
+        }
+
+        // External trigger for hover effects
+        window.flashLayer = (idx) => {
+            nodes[idx].forEach(n => n.glow = 1);
+            // Spawn extra pulses from this layer
+            if(idx < nodes.length - 1) {
+                nodes[idx].forEach(n => {
+                    const target = nodes[idx+1][Math.floor(Math.random() * nodes[idx+1].length)];
+                    pulses.push(new Pulse(n, target));
+                });
+            }
+        };
+
+        class Pulse {
+            constructor(start, end) {
+                this.start = start;
+                this.end = end;
+                this.prog = 0;
+                this.speed = 0.015 + Math.random() * 0.01;
+            }
+            update() {
+                this.prog += this.speed;
+                if (this.prog >= 1) {
+                    this.end.glow = 1;
+                    return false;
+                }
+                return true;
+            }
+            draw() {
+                const x = this.start.x + (this.end.x - this.start.x) * this.prog;
+                const y = this.start.y + (this.end.y - this.start.y) * this.prog;
+                ctx.beginPath();
+                ctx.arc(x, y, 3, 0, Math.PI * 2);
+                ctx.fillStyle = '#00f2ff';
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = '#00f2ff';
+                ctx.fill();
+            }
+        }
+
+        function draw() {
+            ctx.fillStyle = 'rgba(5, 7, 10, 0.2)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Draw Synapses
+            ctx.lineWidth = 1;
+            for (let i = 0; i < nodes.length - 1; i++) {
+                nodes[i].forEach(n1 => {
+                    nodes[i+1].forEach(n2 => {
+                        ctx.strokeStyle = `rgba(112, 0, 255, 0.08)`;
+                        ctx.beginPath();
+                        ctx.moveTo(n1.x, n1.y);
+                        ctx.lineTo(n2.x, n2.y);
+                        ctx.stroke();
+                    });
+                });
+            }
+
+            // Update/Draw Pulses
+            if (Math.random() < 0.1) {
+                const l = 0;
+                const n1 = nodes[l][Math.floor(Math.random() * nodes[l].length)];
+                const n2 = nodes[l+1][Math.floor(Math.random() * nodes[l+1].length)];
+                pulses.push(new Pulse(n1, n2));
+            }
+
+            pulses = pulses.filter(p => {
+                const active = p.update();
+                if (active) p.draw();
+                else {
+                    // Propagate to next layer
+                    const currentLayer = nodes.findIndex(layer => layer.includes(p.end));
+                    if (currentLayer < nodes.length - 1) {
+                        const nextN = nodes[currentLayer+1][Math.floor(Math.random()*nodes[currentLayer+1].length)];
+                        pulses.push(new Pulse(p.end, nextN));
+                    }
+                }
+                return active;
+            });
+
+            // Draw Nodes
+            nodes.flat().forEach(n => {
+                ctx.beginPath();
+                ctx.arc(n.x, n.y, 6 + (n.glow * 4), 0, Math.PI * 2);
+                ctx.fillStyle = n.glow > 0.1 ? `rgba(0, 242, 255, ${n.glow})` : '#1f2937';
+                ctx.fill();
+                if (n.glow > 0) n.glow *= 0.95;
+            });
+
+            requestAnimationFrame(draw);
+        }
+
+        window.addEventListener('resize', init);
+        init();
+        draw();
+    </script>
+</body>
+</html>
